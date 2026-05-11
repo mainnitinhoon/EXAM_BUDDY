@@ -94,43 +94,53 @@ University (e.g., MIT, Stanford)
 - PostgreSQL 12+
 - Google Gemini API Key
 
-### Backend Setup
+### Setup with Docker (recommended)
 
-1. **Clone the repository**
+1. **Create env files from examples**
+   - Backend:
+     - Copy `backend/.env.example` → `backend/.env`
+   - Frontend:
+     - Copy `frontend/.env.example` → `frontend/.env`
+
+2. **Build & run**
    ```bash
-   git clone <repository-url>
-   cd exam_buddy/backend
+   docker compose up --build
    ```
 
-2. **Create virtual environment**
+3. **Access the apps**
+   - Frontend: http://localhost/
+   - Backend API: http://localhost:8080
+   - API docs: http://localhost:8080/docs
+
+---
+
+### Local (non-Docker) setup
+
+#### Backend Setup
+
+1. **Create virtual environment**
    ```bash
    python -m venv .venv
    .venv\Scripts\activate  # Windows
    source .venv/bin/activate  # Linux/Mac
    ```
 
-3. **Install dependencies**
+2. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Configure environment variables**
-   
-   Create `.env` file in `backend/` directory:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/exam_buddy
-   GEMINI_API_KEY=your_gemini_api_key_here
-   SECRET_KEY=your_secret_key_here
-   ```
+3. **Configure environment variables**
+   Create `.env` in `backend/` directory (see `backend/.env.example`).
 
-5. **Initialize database**
+4. **Initialize database**
    ```bash
    python scripts/create_tables.py
    python scripts/create_university_tables.py
    python scripts/create_admin.py  # Create admin user
    ```
 
-6. **Run the server**
+5. **Run the server**
    ```bash
    uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
@@ -138,7 +148,7 @@ University (e.g., MIT, Stanford)
    Backend will be available at: `http://localhost:8000`
    API Documentation: `http://localhost:8000/docs`
 
-### Frontend Setup
+#### Frontend Setup
 
 1. **Navigate to frontend directory**
    ```bash
@@ -153,11 +163,7 @@ University (e.g., MIT, Stanford)
    ```
 
 3. **Configure environment variables**
-   
-   Create `.env` file in `frontend/` directory:
-   ```env
-   VITE_API_BASE_URL=http://localhost:8000
-   ```
+   Create `.env` in `frontend/` directory (see `frontend/.env.example`).
 
 4. **Run development server**
    ```bash
@@ -169,6 +175,7 @@ University (e.g., MIT, Stanford)
    Frontend will be available at: `http://localhost:5173`
 
 ---
+
 
 ## 📁 Project Structure
 
