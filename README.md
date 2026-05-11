@@ -440,3 +440,5 @@ Developed with ❤️ by the Exam Buddy Team
 For issues, questions, or contributions, please open an issue on GitHub.
 
 **Happy Learning! 📚✨**
+#   E X A M _ B U D D Y  
+ 
